@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="La Cueva Cósmica — Reseñas de horror cósmico y lovecraftiano en cine, libros y manga." />
+  <meta name="keywords" content="horror cósmico, lovecraftiano, reseñas, películas, libros, manga, Cthulhu" />
+  <title>La Cueva Cósmica — Horror Cósmico &amp; Lovecraftiano</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-md navbar-cosmica fixed-top" role="navigation" aria-label="Navegación principal">
+    <div class="container">
+
+      <!-- Logo / Marca -->
+      <a class="navbar-brand-cosmica" href="index.html" aria-label="La Cueva Cósmica — Inicio">
+        <span class="brand-symbol" aria-hidden="true">⛧</span>
+        <div class="brand-text">
+          <span class="brand-title">La Cueva Cósmica</span>
+          <span class="brand-subtitle">Horror &amp; Lo Desconocido</span>
+        </div>
+      </a>
+
+      <!-- Toggler móvil -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMain"
+        aria-controls="navbarMain"
+        aria-expanded="false"
+        aria-label="Mostrar menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html" aria-current="page">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html?tipo=pelicula">Películas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html?tipo=libro">Libros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html?tipo=manga">Manga</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/about.html">Acerca de</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+  <!-- Espaciado para navbar fija -->
+  <div style="height:70px;"></div>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero-section" role="banner">
+    <div class="container">
+      <p class="hero-eyebrow">▲ Desde las profundidades del cosmos ▲</p>
+      <h1 class="hero-title">La Cueva Cósmica</h1>
+      <p class="hero-subtitle">
+        Reseñas de horror cósmico y lovecraftiano. Cine, literatura y manga donde
+        lo que acecha más allá de la comprensión humana aguarda en la oscuridad.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <button class="btn-cosmic" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+          Explorar catálogo
+        </button>
+        <a href="pages/about.html" class="btn-cosmic btn-cosmic-gold">Acerca del sitio</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main id="main-content" role="main">
+    <div class="container py-5" id="catalog">
+
+      <!-- === SECCIÓN DESTACADOS === -->
+      <section aria-labelledby="destacados-title" class="mb-5">
+        <div class="section-header">
+          <span class="section-label">⬡ selección del abismo</span>
+          <h2 class="section-title" id="destacados-title">Títulos <span>Destacados</span></h2>
+        </div>
+
+        <div class="row g-4" id="featured-grid" aria-label="Títulos destacados">
+          <!-- JS inserta aquí -->
+        </div>
+      </section>
+
+      <div class="cosmic-divider" aria-hidden="true">
+        <span class="cosmic-divider-symbol">✦</span>
+      </div>
+
+      <!-- === FILTROS Y BÚSQUEDA === -->
+      <section aria-labelledby="filtros-title" class="mb-4">
+        <div class="filter-section">
+          <p class="filter-title" id="filtros-title">⚙ Filtrar el catálogo</p>
+
+          <div class="row g-3 align-items-end">
+
+            <!-- Búsqueda - col-12 móvil, col-sm-12, col-md-4 desktop -->
+            <div class="col col-12 col-sm-12 col-md-4">
+              <label class="form-label-cosmic" for="search-input">Buscar</label>
+              <input
+                type="search"
+                id="search-input"
+                class="form-control form-control-cosmic"
+                placeholder="Título, autor, etiqueta..."
+                aria-label="Buscar en el catálogo" />
+            </div>
+
+            <!-- Tipo - col-12, col-sm-6, col-md-2 -->
+            <div class="col col-12 col-sm-6 col-md-2">
+              <label class="form-label-cosmic" for="filter-tipo">Tipo</label>
+              <select id="filter-tipo" class="form-select form-select-cosmic" aria-label="Filtrar por tipo">
+                <option value="all">Todos</option>
+                <option value="pelicula">Películas</option>
+                <option value="libro">Libros</option>
+                <option value="manga">Manga</option>
+              </select>
+            </div>
+
+            <!-- Género - col-12, col-sm-6, col-md-3 -->
+            <div class="col col-12 col-sm-6 col-md-3">
+              <label class="form-label-cosmic" for="filter-genero">Género</label>
+              <select id="filter-genero" class="form-select form-select-cosmic" aria-label="Filtrar por género">
+                <option value="">Todos los géneros</option>
+                <option value="Horror Cósmico">Horror Cósmico</option>
+                <option value="Body Horror">Body Horror</option>
+                <option value="Sci-Fi">Ciencia Ficción</option>
+                <option value="Psicológico">Psicológico</option>
+                <option value="Cyberpunk">Cyberpunk</option>
+                <option value="Dark Fantasy">Dark Fantasy</option>
+              </select>
+            </div>
+
+            <!-- Orden - col-12, col-sm-6, col-md-2 -->
+            <div class="col col-12 col-sm-6 col-md-2">
+              <label class="form-label-cosmic" for="filter-orden">Ordenar</label>
+              <select id="filter-orden" class="form-select form-select-cosmic" aria-label="Ordenar resultados">
+                <option value="fecha_desc">Más reciente</option>
+                <option value="fecha_asc">Más antiguo</option>
+                <option value="rating_desc">Mayor rating</option>
+                <option value="titulo_asc">A → Z</option>
+                <option value="anio_desc">Año (nuevo)</option>
+              </select>
+            </div>
+
+            <!-- Resultados - col-12, col-sm-6, col-md-1 -->
+            <div class="col col-12 col-sm-6 col-md-1">
+              <p class="form-label-cosmic">Total</p>
+              <p id="result-count" class="text-accent font-mono" style="font-size:0.9rem;letter-spacing:0.1em;"></p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tabs de categoría rápida -->
+        <div class="category-tabs" role="tablist" aria-label="Filtros rápidos por tipo">
+          <button class="category-tab tab-all active" data-tipo="all" role="tab" aria-selected="true" tabindex="0">
+            🌌 Todo
+          </button>
+          <button class="category-tab" data-tipo="pelicula" role="tab" aria-selected="false" tabindex="0">
+            🎬 Películas
+          </button>
+          <button class="category-tab" data-tipo="libro" role="tab" aria-selected="false" tabindex="0">
+            📖 Libros
+          </button>
+          <button class="category-tab" data-tipo="manga" role="tab" aria-selected="false" tabindex="0">
+            🖤 Manga
+          </button>
+        </div>
+
+      </section>
+
+      <!-- === CATÁLOGO PRINCIPAL === -->
+      <section aria-labelledby="catalogo-title">
+        <div class="section-header">
+          <span class="section-label">⬡ archivo completo</span>
+          <h2 class="section-title" id="catalogo-title">Catálogo <span>Completo</span></h2>
+        </div>
+
+        <div class="row g-4" id="content-grid" aria-label="Catálogo de contenido" aria-live="polite">
+          <!-- JS inserta aquí -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer-cosmica" role="contentinfo">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Brand - col-12, col-sm-12, col-md-4 -->
+        <div class="col col-12 col-sm-12 col-md-4">
+          <p class="footer-logo-text">⛧ La Cueva Cósmica</p>
+          <p class="footer-tagline">Horror Cósmico &amp; Lovecraftiano</p>
+          <p class="mt-3 text-ghost" style="font-size:0.88rem;line-height:1.6;">
+            Un archivo de obras que exploran el horror de la insignificancia humana
+            ante la vastedad incomprensible del cosmos.
+          </p>
+        </div>
+
+        <!-- Navegación - col-6, col-sm-6, col-md-2 -->
+        <div class="col col-6 col-sm-6 col-md-2">
+          <p class="footer-heading">Navegar</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html?tipo=pelicula">Películas</a></li>
+            <li><a href="index.html?tipo=libro">Libros</a></li>
+            <li><a href="index.html?tipo=manga">Manga</a></li>
+            <li><a href="pages/about.html">Acerca de</a></li>
+          </ul>
+        </div>
+
+        <!-- Géneros - col-6, col-sm-6, col-md-3 -->
+        <div class="col col-6 col-sm-6 col-md-3">
+          <p class="footer-heading">Géneros</p>
+          <ul class="footer-links">
+            <li><a href="#">Horror Cósmico</a></li>
+            <li><a href="#">Body Horror</a></li>
+            <li><a href="#">Sci-Fi</a></li>
+            <li><a href="#">Psicológico</a></li>
+            <li><a href="#">Cyberpunk</a></li>
+          </ul>
+        </div>
+
+        <!-- Autores - col-12, col-sm-6, col-md-3 -->
+        <div class="col col-12 col-sm-6 col-md-3">
+          <p class="footer-heading">Autores Clave</p>
+          <ul class="footer-links">
+            <li><a href="#">H.P. Lovecraft</a></li>
+            <li><a href="#">Junji Ito</a></li>
+            <li><a href="#">Tsutomu Nihei</a></li>
+            <li><a href="#">Thomas Ligotti</a></li>
+            <li><a href="#">Jeff VanderMeer</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2024 <span>La Cueva Cósmica</span> &nbsp;·&nbsp;
+          Sitio de reseñas de horror cósmico &nbsp;·&nbsp;
+          Hecho con 🌌 y miedo existencial
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmFAfkMkzFVS1bGNe0F+FHTFLIFv"
+    crossorigin="anonymous"></script>
+
+  <!-- Script principal -->
+  <script src="js/main.js"></script>
+
+  <!-- Renderizar destacados -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const featuredGrid = document.getElementById('featured-grid');
+      if (featuredGrid) {
+        const featured = CONTENIDO.filter(i => i.destacado).slice(0, 3);
+        featuredGrid.innerHTML = featured.map(item => renderCard(item)).join('');
+      }
+
+      // Si hay parámetro tipo en la URL, aplicar filtro inicial
+      const params = new URLSearchParams(window.location.search);
+      const tipo = params.get('tipo');
+      if (tipo) {
+        const tipoSelect = document.getElementById('filter-tipo');
+        const tabs = document.querySelectorAll('.category-tab');
+        if (tipoSelect) tipoSelect.value = tipo;
+        tabs.forEach(t => {
+          t.classList.toggle('active', t.dataset.tipo === tipo);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
